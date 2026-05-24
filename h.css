@@ -1,0 +1,74 @@
+:root {
+            --bg-deep: #030712;
+            --bg-panel: #0b1329;
+            --border-glow: #1e293b;
+            --radar-grid: #101f42;
+            
+            /* Invention Signal Colors */
+            --color-input: #ef4444;      /* Cyber Red for initial input state */
+            --color-bounce: #a855f7;     /* Neon Purple for iterative calculation jumps */
+            --color-converged: #10b981;  /* Emerald Green for final output stability */
+            --color-warning: #f59e0b;    /* Amber for system warnings */
+            
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --font-engine: 'Fira Code', 'Courier New', Courier, monospace;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font-engine); }
+        body { background-color: var(--bg-deep); color: var(--text-primary); padding: 2rem 1.5rem; min-height: 100vh; display: flex; flex-direction: column; align-items: center; }
+        
+        .showcase-wrapper { width: 100%; max-width: 1300px; display: flex; flex-direction: column; gap: 1.5rem; }
+        
+        /* Sci-Fi Header Block */
+        header { border-left: 5px solid var(--color-bounce); padding-left: 1.5rem; margin-bottom: 0.5rem; position: relative; }
+        header h1 { font-size: 2.2rem; font-weight: 900; letter-spacing: -0.03em; color: #fff; text-shadow: 0 0 20px rgba(168, 85, 247, 0.4); }
+        header p { color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.3rem; letter-spacing: 0.02em; }
+        header .patent-badge { position: absolute; right: 0; top: 50%; transform: translateY(-50%); background: rgba(168, 85, 247, 0.15); border: 1px solid var(--color-bounce); color: #d8b4fe; padding: 0.4rem 0.8rem; border-radius: 6px; font-size: 0.75rem; font-weight: bold; text-transform: uppercase; }
+
+        .layout-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+        @media (min-width: 950px) { .layout-grid { grid-template-columns: 540px 1fr; } }
+
+        /* Component Panels */
+        .glass-panel { background: linear-gradient(135deg, var(--bg-panel) 0%, #070d1a 100%); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 16px; padding: 1.75rem; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); display: flex; flex-direction: column; position: relative; }
+        .glass-panel::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent); }
+        
+        /* Glow Radar Screen */
+        .radar-box { position: relative; width: 100%; aspect-ratio: 1; margin: 0; }
+        canvas { background: #010409; border: 1px solid var(--radar-grid); border-radius: 12px; width: 100%; height: 100%; display: block; box-shadow: inset 0 0 30px rgba(16, 31, 66, 0.6); }
+        
+        /* Interactive Calibration Console */
+        .console-controls { display: flex; flex-wrap: wrap; gap: 1rem; background: rgba(1, 4, 9, 0.6); padding: 1rem; border-radius: 10px; border: 1px solid rgba(255,255,255,0.05); margin-bottom: 0.5rem; align-items: center; }
+        .console-field { display: flex; flex-direction: column; gap: 0.3rem; }
+        .console-field label { font-size: 0.65rem; text-transform: uppercase; color: var(--text-secondary); font-weight: 700; letter-spacing: 0.08em; }
+        
+        input[type="number"] { width: 95px; background: #030712; border: 1px solid var(--border-glow); color: #fff; padding: 0.55rem; border-radius: 6px; font-weight: bold; font-size: 1.1rem; text-align: center; box-shadow: inset 0 2px 4px rgba(0,0,0,0.5); }
+        input[type="number"]:focus { border-color: var(--color-bounce); outline: none; }
+        input[type="range"] { flex: 1; min-width: 160px; accent-color: var(--color-bounce); cursor: pointer; }
+        
+        .hardware-btn { background: var(--color-bounce); color: #fff; border: none; padding: 0.65rem 1.3rem; font-weight: bold; border-radius: 6px; cursor: pointer; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; transition: all 0.2s; box-shadow: 0 4px 12px rgba(168, 85, 247, 0.3); }
+        .hardware-btn:hover { background: #b55fe6; transform: translateY(-1px); box-shadow: 0 6px 16px rgba(168, 85, 247, 0.5); }
+        .hardware-btn-sec { background: transparent; border: 1px solid var(--border-glow); color: var(--text-primary); box-shadow: none; }
+        .hardware-btn-sec:hover { background: rgba(255,255,255,0.05); border-color: var(--text-secondary); box-shadow: none; }
+
+        /* System Warning Banner */
+        .system-banner { background: rgba(245, 158, 11, 0.1); border: 1px solid var(--color-warning); color: #fde68a; padding: 0.6rem 1rem; border-radius: 8px; font-size: 0.75rem; margin-bottom: 1.25rem; display: none; line-height: 1.4; }
+
+        /* Telemetry Register Displays */
+        .telemetry-matrix { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; margin-bottom: 1.25rem; }
+        .telemetry-tile { background: rgba(1, 4, 9, 0.5); border: 1px solid rgba(255,255,255,0.03); border-radius: 8px; padding: 0.8rem; text-align: center; border-bottom: 2px solid var(--border-glow); }
+        .tel-label { font-size: 0.6rem; color: var(--text-secondary); text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em; }
+        .tel-value { font-size: 1.3rem; font-weight: 800; margin-top: 0.3rem; text-shadow: 0 0 10px rgba(255,255,255,0.1); }
+
+        /* System Trace Tables */
+        .trace-container { flex: 1; overflow-y: auto; max-height: 160px; background: #010409; border: 1px solid rgba(255,255,255,0.04); border-radius: 8px; padding: 0.5rem; }
+        .system-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; text-align: left; }
+        .system-table th { color: var(--text-secondary); font-size: 0.65rem; text-transform: uppercase; padding: 0.6rem 0.5rem; border-bottom: 2px solid var(--border-glow); letter-spacing: 0.05em; }
+        .system-table td { padding: 0.6rem 0.5rem; border-bottom: 1px solid #0b111e; color: #e2e8f0; }
+        .row-executing { background: rgba(168, 85, 247, 0.12) !important; color: #e9d5ff !important; font-weight: bold; border-left: 3px solid var(--color-bounce); }
+        .row-executing td { color: #e9d5ff !important; }
+
+        /* Legend Indicators */
+        .radar-legend { display: flex; justify-content: space-between; font-size: 0.75rem; margin-top: 1rem; background: rgba(1, 4, 9, 0.5); padding: 0.65rem 1rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.03); }
+        .legend-node { display: flex; align-items: center; gap: 0.5rem; font-size: 0.7rem; color: var(--text-secondary); text-transform: uppercase; font-weight: bold; }
+        .badge-dot { width: 8px; height: 8px; border-radius: 50%; box-shadow: 0 0 8px currentColor; }

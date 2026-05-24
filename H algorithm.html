@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The H-Algorithm: Iterative Matrix Reflection Engine</title>
+  <link rel="stylesheet" href="h.css">
+</head>
+<body>
+
+<div class="showcase-wrapper">
+    <header>
+        <h1>The H-Algorithm Concept Simulator</h1>
+        <p>An Iterative Space-Folding Permutation Engine via Coordinate Reflections (Non-Quadrantal Mode)</p>
+        </div>
+    </header>
+
+    <div class="layout-grid">
+        <div class="glass-panel">
+            <div class="radar-box">
+                <canvas id="radarPlane" width="600" height="600"></canvas>
+            </div>
+            
+            <div class="radar-legend">
+                <div class="legend-node" style="color: var(--color-input);"><div class="badge-dot" style="background: var(--color-input);"></div><span>Initial Matrix (x₀)</span></div>
+                <div class="legend-node" style="color: var(--color-bounce);"><div class="badge-dot" style="background: var(--color-bounce);"></div><span>Reflection Track (xₙ)</span></div>
+                <div class="legend-node" style="color: var(--color-converged);"><div class="badge-dot" style="background: var(--color-converged);"></div><span>Convergence Zone</span></div>
+            </div>
+        </div>
+
+        <div class="glass-panel">
+            <div class="console-controls">
+                <div class="console-field">
+                    <label>Signal Input (x)</label>
+                    <input type="number" id="boxAngle" value="225" min="-720" max="720">
+                </div>
+                <input type="range" id="sliderAngle" min="0" max="360" value="225">
+                <button class="hardware-btn" id="cmdCompute">Execute All</button>
+                <button class="hardware-btn hardware-btn-sec" id="cmdStep">Step Trace ❯</button>
+            </div>
+
+            <div class="system-banner" id="warningBanner">
+                ⚠️ <strong>QUADRANTAL DETECTED:</strong> True textbook reference triangles do not exist on the axis boundaries (0°, 90°, 180°, etc.). Try picking an alternate trajectory value.
+            </div>
+
+            <div class="telemetry-matrix">
+                <div class="telemetry-tile" style="border-bottom-color: var(--color-bounce);">
+                    <div class="tel-label">Variable Register [X]</div>
+                    <div class="tel-value" id="regX" style="color: var(--color-bounce);">-</div>
+                </div>
+                <div class="telemetry-tile" style="border-bottom-color: #fff;">
+                    <div class="tel-label">Total Loop Shifts [N]</div>
+                    <div class="tel-value" id="regN" style="color: #fff;">0</div>
+                </div>
+                <div class="telemetry-tile" style="border-bottom-color: var(--color-converged);">
+                    <div class="tel-label">Resolved Quadrant [Q]</div>
+                    <div class="tel-value" id="regQ" style="color: var(--color-converged);">-</div>
+                </div>
+            </div>
+
+            <div style="font-size: 0.65rem; text-transform: uppercase; color: var(--text-secondary); font-weight: 700; letter-spacing: 0.08em; margin-bottom: 0.4rem;">
+                Loop Register 01: Reference Translation System [ <code>x = 180 - abs(x)</code> ]
+            </div>
+            <div class="trace-container" style="margin-bottom: 1.25rem;">
+                <table class="system-table">
+                    <thead>
+                        <tr>
+                            <th>Shift Index</th>
+                            <th>Active Arithmetic Operation</th>
+                            <th>Value Output</th>
+                            <th>Hardware State</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tblRefTrace"></tbody>
+                </table>
+            </div>
+
+            <div style="font-size: 0.65rem; text-transform: uppercase; color: var(--text-secondary); font-weight: 700; letter-spacing: 0.08em; margin-bottom: 0.4rem;">
+                Loop Register 02: Quadrant Permutation System [ <code>temp = 90 - abs(temp)</code> ]
+            </div>
+            <div class="trace-container">
+                <table class="system-table">
+                    <thead>
+                        <tr>
+                            <th>Shift Index</th>
+                            <th>Active Arithmetic Operation</th>
+                            <th>Value Output</th>
+                            <th>Hardware State</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tblEqTrace"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="h.js">
+  
+</script>
+</body>
+</html>
